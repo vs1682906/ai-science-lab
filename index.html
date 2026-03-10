@@ -1,1 +1,79 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Science Lab</title>
+<style>
+body{font-family:Arial;margin:0;background:#0f172a;color:white;text-align:center;}
+header{background:#1e293b;padding:15px;font-size:22px;}
+nav{display:flex;justify-content:center;background:#334155;padding:10px;}
+nav button{margin:5px;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;background:#38bdf8;font-weight:bold;color:black;}
+.container{padding:20px;}
+.card{background:#1e293b;margin:15px;padding:20px;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,0.5);}
+.dark{background:white;color:black;}
+.dark header{background:#ddd;}
+.dark nav{background:#bbb;}
+.option{display:block;margin:8px;padding:10px;background:#334155;border-radius:6px;cursor:pointer;color:white;}
+</style>
+</head>
+<body>
+
+<header>AI Science Lab</header>
+<nav>
+<button onclick="showHome()">Home</button>
+<button onclick="showQuiz()">Quiz</button>
+<button onclick="toggleMode()">Mode</button>
+</nav>
+
+<div class="container" id="content">
+<div class="card">
+<h2>Welcome to AI Science Lab</h2>
+<p>Explore science, AI tools, and interactive quizzes.</p>
+</div>
+</div>
+
+<script>
+let quizData=[
+{q:"Relativity theory kisne diya?",options:["Newton","Einstein","Tesla"],answer:1},
+{q:"Red Planet kis grah ko kahte hai?",options:["Venus","Mars","Jupiter"],answer:1},
+{q:"Water ka formula kya hai?",options:["CO2","H2O","NaCl"],answer:1}
+];
+let current=0;
+
+function showHome(){
+document.getElementById("content").innerHTML=`
+<div class="card">
+<h2>Home</h2>
+<p>Latest science updates and AI tools coming soon!</p>
+</div>`;
+}
+
+function showQuiz(){
+current=0;
+showQuestion();
+}
+
+function showQuestion(){
+let q=quizData[current];
+let html=`<div class="card"><h2>${q.q}</h2>`;
+q.options.forEach((opt,i)=>{html+=`<div class="option" onclick="check(${i})">${opt}</div>`;});
+html+="</div>";
+document.getElementById("content").innerHTML=html;
+}
+
+function check(i){
+if(i===quizData[current].answer){alert("Correct!");}else{alert("Wrong!");}
+current++;
+if(current<quizData.length){showQuestion();}
+else{document.getElementById("content").innerHTML="<div class='card'><h2>Quiz Finished</h2><p>Thanks for playing!</p></div>";}
+}
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
